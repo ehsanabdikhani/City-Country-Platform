@@ -1,1 +1,1 @@
-FROM postgres:19.0
+FROM dpage/pgadmin4:19.0
