@@ -39,3 +39,7 @@ def create_table():
         print(f"failed to create table : {e}")
         connection_pool.putconn(conn)
         return False
+
+
+def add_items(items:list):
+    pass
