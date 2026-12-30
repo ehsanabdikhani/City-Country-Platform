@@ -42,4 +42,14 @@ def create_table():
 
 
 def add_items(items:list):
-    pass
+
+    conn = connection_pool.getconn()
+    
+    try:
+        connection_pool.putconn(conn)
+        
+    except Exception as e:
+
+        print(f"failed to add items : {e}")
+        connection_pool.putconn(conn)
+        return False
