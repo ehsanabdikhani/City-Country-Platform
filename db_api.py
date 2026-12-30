@@ -47,12 +47,16 @@ def add_items(items:list):
 
     try:
 
-        base_command = """
+        command = """
         INSERT INTO country_code values 
         """
 
-        # for item in items:
-        #     base_comm
+        for item in items:
+            command += f" ({item[0]} , {item[1]}),"
+
+        with conn.cursor() as curr:
+            curr.execute(command)
+            conn.commit()
 
         connection_pool.putconn(conn)
         
