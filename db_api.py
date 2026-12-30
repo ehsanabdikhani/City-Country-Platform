@@ -59,6 +59,7 @@ def add_items(items:list):
             conn.commit()
 
         connection_pool.putconn(conn)
+        return True
         
     except Exception as e:
 
