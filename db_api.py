@@ -44,8 +44,16 @@ def create_table():
 def add_items(items:list):
 
     conn = connection_pool.getconn()
-    
+
     try:
+
+        base_command = """
+        INSERT INTO country_code values 
+        """
+
+        # for item in items:
+        #     base_comm
+
         connection_pool.putconn(conn)
         
     except Exception as e:
