@@ -75,11 +75,28 @@ def add_items(items:list):
         return False
 
 
-def fetch_country_code():
+def fetch_country_code(key):
 
     conn = connection_pool.getconn()
 
     try:
-        pass
+
+        command = f"SELECT * FROM country_code WHERE country_name = '{key}'"
+
+        with conn.cursor() as curr:
+
+            curr.execute(command)
+            fetch = curr.fetchall()
+
+            connection_pool.putconn(conn)
+            if len(fetch) > 0:
+                return fetch[0][1]
+            else:
+                return None
+
+
     except Exception as e:
-        pass
+
+        print(f"failed to fetch data : {e}")
+        connection_pool.putconn(conn)
+        return None
