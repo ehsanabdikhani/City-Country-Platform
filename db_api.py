@@ -52,7 +52,7 @@ def add_items(items:list):
         """
 
         for item in items:
-            command += f" ({item[0]} , {item[1]}),"
+            command += f" (\"{item[0]}\" , \"{item[1]}\"),"
 
         with conn.cursor() as curr:
             curr.execute(command)
