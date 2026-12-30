@@ -2,6 +2,11 @@ services:
   postgres:
     build:  ./postgres
     container_name: postgres_db
+
+    
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      
   pgadmin:
     build: ./pgadmin
     container_name: db_admin
