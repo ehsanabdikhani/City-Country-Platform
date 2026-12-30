@@ -2,3 +2,4 @@ services:
   postgres:
     build:  ./postgres
   pgadmin:
+    build: ./pgadmin
