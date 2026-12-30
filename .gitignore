@@ -1,3 +1,4 @@
 test.py
 .env
 db_data/
+__pycache__/
