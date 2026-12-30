@@ -13,3 +13,28 @@ connection_pool = psycopg2.pool.ThreadedConnectionPool(
     port=5432
 )
 
+# connection_pool.geconn()
+
+def create_table():
+
+    conn = connection_pool.getconn()
+
+    try:
+
+        with conn.cursor() as cur:
+
+            cur.execute("""
+            CREATE TABLE IF NOT EXISTS country_code ( 
+                country_name varchar(64) PRIMARY KEY,
+                country_code varchar(64)
+            """ )
+
+            conn.commit()
+            connection_pool.putconn(conn)
+            return True
+
+    except Exception as e:
+        
+        print(f"failed to create table : {e}")
+        connection_pool.putconn(conn)
+        return False
