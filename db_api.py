@@ -74,5 +74,12 @@ def add_items(items:list):
         connection_pool.putconn(conn)
         return False
 
+
 def fetch_country_code():
-    pass
+
+    conn = connection_pool.getconn()
+
+    try:
+        pass
+    except Exception as e:
+        pass
