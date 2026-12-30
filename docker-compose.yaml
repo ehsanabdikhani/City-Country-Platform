@@ -11,7 +11,8 @@ services:
   pgadmin:
     build: ./pgadmin
     container_name: db_admin
-
+    ports:
+      - '8080:80'
     environment:
       - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL}
       - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD}
