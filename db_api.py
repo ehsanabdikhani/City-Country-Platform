@@ -48,14 +48,15 @@ def add_items(items:list):
     try:
 
         command = """
-        INSERT INTO country_code values 
+        INSERT INTO country_code
+        values 
         """
 
         for item in items:
-            command += f" (\"{item[0]}\" , \"{item[1]}\"),"
+            command += f" ('{item[0]}' , '{item[1]}'),"
 
         with conn.cursor() as curr:
-            curr.execute(command)
+            curr.execute(command[:-1]) # skip last ,
             conn.commit()
 
         connection_pool.putconn(conn)
@@ -66,3 +67,4 @@ def add_items(items:list):
         print(f"failed to add items : {e}")
         connection_pool.putconn(conn)
         return False
+
