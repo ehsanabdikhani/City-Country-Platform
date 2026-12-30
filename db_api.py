@@ -68,3 +68,5 @@ def add_items(items:list):
         connection_pool.putconn(conn)
         return False
 
+def fetch_country_code():
+    pass
