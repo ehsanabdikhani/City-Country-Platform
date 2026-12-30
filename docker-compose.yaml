@@ -5,6 +5,3 @@ services:
   pgadmin:
     build: ./pgadmin
     container_name: db_admin
-
-    environment:
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
