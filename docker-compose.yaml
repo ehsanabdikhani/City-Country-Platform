@@ -10,7 +10,7 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
 
     volumes:
-      - ./db_data:/var/lib/postgresql/data
+      - ./db_data:/var/lib/postgresql
 
   pgadmin:
     build: ./pgadmin
