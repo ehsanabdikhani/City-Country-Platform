@@ -6,7 +6,10 @@ services:
     
     environment:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      
+
   pgadmin:
     build: ./pgadmin
     container_name: db_admin
+
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL}
