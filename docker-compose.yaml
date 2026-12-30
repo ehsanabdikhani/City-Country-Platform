@@ -4,3 +4,4 @@ services:
     container_name: postgres_db
   pgadmin:
     build: ./pgadmin
+    container_name: db_admin
