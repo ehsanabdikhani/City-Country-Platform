@@ -48,12 +48,18 @@ def add_items(items:list):
     try:
 
         command = """
-        INSERT INTO country_code
+        INSERT INTO country_code (country_name,country_code)
         values 
         """
 
         for item in items:
             command += f" ('{item[0]}' , '{item[1]}'),"
+
+        command = command[:-1] + """
+
+        ON CONFLICT (country_name) DO UPDATE
+        SET country_code = excluded.country_code
+        """
 
         with conn.cursor() as curr:
             curr.execute(command[:-1]) # skip last ,
