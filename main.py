@@ -5,10 +5,12 @@ import uvicorn
 app = FastAPI()
 
 @app.post("/add_items")
-async def add_items(request:Request):
+async def add_items_api(request:Request):
     data = await request.json()
-    print(type(data))
-    print(data)
+    result = add_items(data)
+    if not result:
+        return {"ok": False, "error": "insert failed"}
+    return {"ok": True, "added": len(data)}
 
 
 if __name__ == "__main__":
