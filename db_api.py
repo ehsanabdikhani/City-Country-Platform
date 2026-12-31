@@ -14,6 +14,9 @@ connection_pool = pool.ThreadedConnectionPool(
     port=5432
 )
 
+redis_pool = redis.ConnectionPool(host='localhost', port=6379)
+
+
 # connection_pool.geconn()
 
 def create_table():
