@@ -2,6 +2,7 @@ from psycopg2 import pool
 import os
 from dotenv import load_dotenv
 import redis
+import numpy as np
 
 load_dotenv()
 
@@ -90,6 +91,16 @@ def add_items(items:list):
 
 def fetch_country_code(key):
 
+    r = redis.Redis(connection_pool=pool)
+
+    temp = r.get(key)
+
+    if temp:
+        r.set(key , temp , ex=600)
+        r.close()
+        return temp
+
+
     conn = connection_pool.getconn()
 
     try:
@@ -102,8 +113,23 @@ def fetch_country_code(key):
             fetch = curr.fetchall()
 
             connection_pool.putconn(conn)
+
             if len(fetch) > 0:
+
+                r.set(key , fetch[0][1] , ex=600)
+                redis_all = list(r.scan_iter("*"))
+                
+                if len(redis_all) > 10:
+                    min = np.inf
+                    rm_key = None
+                    for key in redis_all:
+                        if r.ttl(key) < min:
+                            min = r.ttl(key)
+                            rm_key = key
+                    r.delete(rm_key)
+
                 return fetch[0][1]
+            
             else:
                 return None
 
