@@ -44,6 +44,15 @@ def create_table():
 def add_items(items:list):
 
     conn = connection_pool.getconn()
+    no_dup = []
+    temp = set()
+
+    for item in items:
+        if item[0] in temp :
+            pass
+        else :
+            no_dup.append(item)
+            temp.add(item[0])
 
     try:
 
@@ -52,8 +61,8 @@ def add_items(items:list):
         values 
         """
 
-        for item in items:
-            command += f" ('{item[0]}' , '{item[1]}'),"
+        for item in no_dup:
+            command += f" ('{str(item[0]).replace("'" , "''")}' , '{str(item[1]).replace("'","''")}'),"
 
         command = command[:-1] + """
 
