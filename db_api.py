@@ -1,6 +1,7 @@
 from psycopg2 import pool
 import os
 from dotenv import load_dotenv
+import redis
 
 load_dotenv()
 
