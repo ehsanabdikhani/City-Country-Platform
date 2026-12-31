@@ -22,5 +22,12 @@ services:
       - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL}
       - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD}
 
+  redis:
+        image: redis:8.12
+        container_name: my-redis
+        ports:
+            - '6379:6379'
+        restart: unless-stopped
+
 
 # docker-compose automatically created connection between services
