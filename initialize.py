@@ -4,7 +4,7 @@ import pandas as pd
 if create_table():
 
     print("table created successfully.")
-    df = pd.read_csv("CountryCode-City.csv").reset_index()
+    df = pd.read_csv("CountryCode-City.csv").reset_index().drop_duplicates(subset=["city"])
 
     items = []
 
