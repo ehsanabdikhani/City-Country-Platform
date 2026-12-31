@@ -1,6 +1,6 @@
 services: 
   postgres:
-    build:  ./postgres
+    image: postgres:19.0
     container_name: postgres_db
     ports:
       - '5432:5432'
@@ -14,7 +14,7 @@ services:
       - ./db_data:/var/lib/postgresql
 
   pgadmin:
-    build: ./pgadmin
+    image: dpage/pgadmin4:9.20
     container_name: db_admin
     ports:
       - '8080:80'
