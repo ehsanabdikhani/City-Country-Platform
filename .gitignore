@@ -2,3 +2,4 @@ test.py
 .env
 db_data/
 __pycache__/
+kafka_data/

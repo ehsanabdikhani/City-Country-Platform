@@ -29,5 +29,12 @@ services:
             - '6379:6379'
         restart: unless-stopped
 
+  kafka:
+    image: apache/kafka:4.1.2
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    volumes:
+      - ./kafka_data:/var/lib/kafka/data
 
 # docker-compose automatically created connection between services
