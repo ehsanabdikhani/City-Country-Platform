@@ -91,11 +91,12 @@ def add_items(items:list):
 
 def fetch_country_code(key):
 
-    r = redis.Redis(connection_pool=pool)
+    r = redis.Redis(connection_pool=redis_pool)
 
     temp = r.get(key)
 
     if temp:
+        print("cache heat.")
         r.set(key , temp , ex=600)
         r.close()
         return temp
@@ -127,15 +128,19 @@ def fetch_country_code(key):
                             min = r.ttl(key)
                             rm_key = key
                     r.delete(rm_key)
+                    r.close()
+                    
 
                 return fetch[0][1]
             
             else:
+                r.close()
                 return None
 
 
     except Exception as e:
 
         print(f"failed to fetch data : {e}")
+        r.close()
         connection_pool.putconn(conn)
         return None
