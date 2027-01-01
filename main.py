@@ -23,8 +23,8 @@ async def fetch_api(request:Request):
     value = fetch_country_code(data[0])
 
     if not value:
-        return {"ok": True, "value": "not found"}
-    return {"ok": False, "value": value}
+        return {"ok": False, "value": "not found"}
+    return {"ok": True, "value": value}
 
 
 if __name__ == "__main__":
